@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision & Mission | Nagveli Shikshan Va Bahuuddeshiya Sanstha, Jamod</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Mobile menu */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        #mobile-menu.open {
+            max-height: 100vh;
+        }
+
+        .mobile-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-accordion-content.open {
+            max-height: 500px;
+        }
+
+        .mobile-accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-accordion-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .dark-blue-gradient {
+            background: linear-gradient(135deg, #0B2A4A 0%, #1B4A7A 100%);
+        }
+
+        .dark-blue-bg {
+            background: #0B2A4A;
+        }
+
+        .dark-blue-text {
+            color: #0B2A4A;
+        }
+
+        .orange-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);
+        }
+
+        .orange-text {
+            color: #FF6B35;
+        }
+
+        .hover-orange:hover {
+            color: #FF6B35;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(11, 42, 74, 0.4);
+        }
+
+        @keyframes ping-dot {
+            0% { transform: scale(1); opacity: 0.75; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1.0); }
+            to   { transform: scale(1.08); }
+        }
+
+        @keyframes lineReveal {
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
+        }
+
+        @keyframes bounce-arrow {
+            0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.5; }
+            50%      { transform: translateY(8px) rotate(45deg); opacity: 1; }
+        }
+
+        @keyframes shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes orb1 {
+            0%, 100% { transform: translate(0,0); }
+            50%      { transform: translate(40px, -30px); }
+        }
+
+        @keyframes orb2 {
+            0%, 100% { transform: translate(0,0); }
+            50%      { transform: translate(-30px, 20px); }
+        }
+
+        .bg-img { animation: slowZoom 18s ease-in-out infinite alternate; }
+        .fade-1 { animation: fadeUp 0.8s 0.1s cubic-bezier(.16,1,.3,1) both; }
+        .fade-2 { animation: fadeUp 0.8s 0.25s cubic-bezier(.16,1,.3,1) both; }
+        .fade-3 { animation: fadeUp 0.8s 0.4s cubic-bezier(.16,1,.3,1) both; }
+        .fade-4 { animation: fadeUp 0.8s 0.55s cubic-bezier(.16,1,.3,1) both; }
+        .fade-5 { animation: fadeUp 0.8s 0.7s cubic-bezier(.16,1,.3,1) both; }
+
+        .underline-reveal::after {
+            content: '';
+            display: block;
+            height: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #FF6B35, #FF8C5A);
+            transform-origin: left;
+            animation: lineReveal 0.7s 1.1s ease forwards;
+            transform: scaleX(0);
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #FF6B35 0%, #FF8C5A 30%, #fff 50%, #FF8C5A 70%, #FF6B35 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .orb-1 {
+            position: absolute; width: 500px; height: 500px; border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255,107,53,0.13) 0%, transparent 70%);
+            top: -120px; left: -120px; filter: blur(60px); pointer-events: none;
+            animation: orb1 14s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            position: absolute; width: 380px; height: 380px; border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255,140,90,0.1) 0%, transparent 70%);
+            bottom: -80px; right: -80px; filter: blur(60px); pointer-events: none;
+            animation: orb2 11s ease-in-out infinite;
+        }
+
+        .stat-divider {
+            width: 1px; height: 44px; background: rgba(255,255,255,0.12);
+        }
+
+        .scroll-arrow {
+            width: 22px; height: 22px;
+            border-right: 2px solid rgba(255,107,53,0.6);
+            border-bottom: 2px solid rgba(255,107,53,0.6);
+            transform: rotate(45deg);
+            animation: bounce-arrow 1.6s ease-in-out infinite;
+        }
+
+        .ping-ring {
+            animation: ping-dot 1.4s ease-out infinite;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(11, 42, 74, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF6B35, #FF8C5A);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stats-card:hover {
+            box-shadow: 0 30px 60px -20px rgba(11, 42, 74, 0.4);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <!-- ======== HEADER (Enhanced) ======== -->
+    <header class="fixed top-0 w-full z-50 glass-effect">
+        <!-- Top Bar with enhanced gradient -->
+        <div class="hidden lg:block dark-blue-gradient text-white py-2 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cGF0aCBkPSJNMzAgMCw2MCAzMCwzMCA2MCwwIDMwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIi8+PC9zdmc+')] opacity-20"></div>
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center text-sm relative z-10">
+                <div class="flex items-center space-x-6">
+                    <span class="flex items-center">
+                        <i class="fas fa-map-marker-alt mr-2 text-[#FF8C5A]"></i> Jalgaon, India
+                    </span>
+                    <span class="flex items-center">
+                        <i class="far fa-clock mr-2 text-[#FF8C5A]"></i> Mon - Sat : 10.00 AM - 06.00 PM
+                    </span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="tel:+919860562929" class="hover:text-[#FF8C5A] transition flex items-center">
+                        <i class="fas fa-phone-alt mr-2 text-[#FF8C5A]"></i> +91 9860562929, +91 9011919575, +91 8600066884
+                    </a>
+                    <a href="mailto:sachin261191@gmail.com" class="hover:text-[#FF8C5A] transition flex items-center">
+                        <i class="fas fa-envelope mr-2 text-[#FF8C5A]"></i> sachin261191@gmail.com
+                    </a>
+                    <div class="flex items-center space-x-3 border-l border-white/30 pl-4">
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="/" class="flex items-center gap-3 group no-underline flex-shrink-0">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full blur-md opacity-0 group-hover:opacity-70 transition-opacity"></div>
+                        <img src="../image/naglogo.png" alt="Nagveli Sanstha Logo"
+                            class="w-16 h-16 rounded-full object-cover shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:scale-110 border-2 border-white relative z-10"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none;"
+                            class="w-16 h-16 dark-blue-gradient rounded-full flex items-center justify-center shadow-xl border-2 border-white relative z-10">
+                            <span class="text-white font-bold text-2xl">N</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-[#0B2A4A] leading-tight">NAGVELI SANSTHA</h1>
+                        <p class="text-xs text-gray-500 tracking-wide flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-[#FF6B35] mr-1.5"></span>Empowering Communities Since 2010</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="font-medium text-gray-700 hover:text-[#FF6B35] transition relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FF6B35] transition-all group-hover:w-full"></span>
+                    </a>
+
+                    <!-- About Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            About <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 border border-gray-100">
+                            <a href="../about-us/vision-mission.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Vision & Mission</a>
+                            <a href="../about-us/our-values.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Our Values</a>
+                            <a href="../about-us/approach.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Our Approach</a>
+                            <a href="../about-us/leadership.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Leadership</a>
+                            
+                            <div class="relative group/sub">
+                                <button class="w-full flex items-center justify-between px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">
+                                    Downloads <i class="fas fa-chevron-right text-xs"></i>
+                                </button>
+                                <div class="absolute left-full top-0 ml-2 w-64 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible p-2 border border-gray-100">
+                                    <a href="../about-us/Downloads/Registration Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Registration Certificate</a>
+                                    <a href="../about-us/Downloads/12A Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">12A Certificate</a>
+                                    <a href="../about-us/Downloads/80G Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">80G Certificate</a>
+                                    <a href="../about-us/Downloads/CSR-1 Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">CSR-1 Certificate</a>
+                                    <a href="../about-us/Downloads/Audit Report.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Audit Report</a>
+                                    <a href="../about-us/Downloads/MOA.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">MOA</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What We Do -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            What We Do <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-[500px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-4 border border-gray-100">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="../What We Do/Women Empowerment.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Women Empowerment</a>
+                                <a href="../What We Do/Computer Literacy.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Computer Literacy</a>
+                                <a href="../What We Do/Vocational Training.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Vocational Training</a>
+                                <a href="../What We Do/Medical Camps.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Medical Camps</a>
+                                <a href="../What We Do/Farmers Awareness.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Farmers Awareness</a>
+                                <a href="../What We Do/Legal Awareness.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Legal Awareness</a>
+                                <a href="../What We Do/Sanitation & Water.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Sanitation & Water</a>
+                                <a href="../What We Do/Self-Reliance.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Self-Reliance Training</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            Impact <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 border border-gray-100">
+                            <a href="../Impact/Our Projects.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Our Projects</a>
+                            <a href="../Impact/Success Story.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Success Story</a>
+                        </div>
+                    </div>
+
+                    <!-- Connect -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            Connect <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 border border-gray-100">
+                            <a href="../Connect/Get Involved.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Get Involved</a>
+                            <a href="../Connect/Contact Us.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Contact Us</a>
+                            <a href="../Connect/CSR Partnerships.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">CSR Partnerships</a>
+                            <a href="../Connect/Volunteer.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Volunteer</a>
+                            <a href="../Connect/Gallery.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Gallery</a>
+                            <a href="../Connect/FAQ.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">FAQ</a>
+                        </div>
+                    </div>
+
+                    <!-- Donate Button -->
+                    <a href="../donate.html"
+                        class="group relative inline-flex items-center text-white justify-center px-6 py-3 font-bold bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] border-2 border-none rounded-full overflow-hidden transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl">
+                        <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
+                        <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+                        <span class="relative z-10 flex items-center gap-2 text-sm uppercase tracking-wider">
+                            <i class="fa fa-heart text-white animate-pulse"></i>
+                            Donate Now
+                        </span>
+                    </a>
+                </nav>
+
+                <!-- Mobile: Donate + Hamburger -->
+                <div class="flex lg:hidden items-center gap-3">
+                    <a href="../donate.html"
+                        class="inline-flex items-center text-white px-4 py-2 font-bold bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full text-xs uppercase tracking-tighter shadow-md">
+                        <i class="fa fa-heart mr-1 animate-pulse"></i> Donate
+                    </a>
+                    <button onclick="toggleMobileMenu()"
+                        class="w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-xl bg-[#0B2A4A] focus:outline-none hover:bg-[#1B4A7A] transition">
+                        <span id="bar1" class="w-5 h-0.5 bg-white transition-all duration-300"></span>
+                        <span id="bar2" class="w-5 h-0.5 bg-white transition-all duration-300"></span>
+                        <span id="bar3" class="w-5 h-0.5 bg-white transition-all duration-300"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden bg-white border-t border-gray-100 shadow-xl">
+            <div class="px-4 py-4 space-y-1">
+                <div class="bg-gradient-to-r from-[#0B2A4A] to-[#1B4A7A] rounded-xl px-4 py-3 mb-4 flex flex-col gap-1 text-xs text-white/90">
+                    <span><i class="fas fa-phone-alt mr-2 text-[#FF8C5A]"></i>+91 9860562929</span>
+                    <span><i class="fas fa-envelope mr-2 text-[#FF8C5A]"></i>krushnaigoshala2017@gmail.com</span>
+                </div>
+
+                <a href="../index.html" class="block px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">Home</a>
+
+                <!-- About Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('about-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        About <i id="about-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="about-acc" class="mobile-accordion-content pl-4">
+                        <a href="../about-us/vision-mission.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Vision & Mission</a>
+                        <a href="../about-us/our-values.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Our Values</a>
+                        <a href="../about-us/approach.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Our Approach</a>
+                        <a href="../about-us/leadership.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Leadership</a>
+                        <div>
+                            <button onclick="toggleAccordion('downloads-acc')" class="w-full flex items-center justify-between px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">
+                                Downloads <i id="downloads-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                            </button>
+                            <div id="downloads-acc" class="mobile-accordion-content pl-4">
+                                <a href="../about-us/Downloads/Registration Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">Registration Certificate</a>
+                                <a href="../about-us/Downloads/12A Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">12A Certificate</a>
+                                <a href="../about-us/Downloads/80G Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">80G Certificate</a>
+                                <a href="../about-us/Downloads/CSR-1 Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">CSR-1 Certificate</a>
+                                <a href="../about-us/Downloads/Audit Report.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">Audit Report</a>
+                                <a href="../about-us/Downloads/MOA.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">MOA</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What We Do Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('whatwedo-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        What We Do <i id="whatwedo-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="whatwedo-acc" class="mobile-accordion-content pl-4">
+                        <div class="grid grid-cols-2 gap-1 py-1">
+                            <a href="../What We Do/Women Empowerment.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Women Empowerment</a>
+                            <a href="../What We Do/Computer Literacy.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Computer Literacy</a>
+                            <a href="../What We Do/Vocational Training.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Vocational Training</a>
+                            <a href="../What We Do/Medical Camps.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Medical Camps</a>
+                            <a href="../What We Do/Farmers Awareness.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Farmers Awareness</a>
+                            <a href="../What We Do/Legal Awareness.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Legal Awareness</a>
+                            <a href="../What We Do/Sanitation & Water.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Sanitation & Water</a>
+                            <a href="../What We Do/Self-Reliance.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Self-Reliance</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impact Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('impact-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        Impact <i id="impact-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="impact-acc" class="mobile-accordion-content pl-4">
+                        <a href="../Impact/Our Projects.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Our Projects</a>
+                        <a href="../Impact/Success Story.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Success Story</a>
+                    </div>
+                </div>
+
+                <!-- Connect Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('connect-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        Connect <i id="connect-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="connect-acc" class="mobile-accordion-content pl-4">
+                        <a href="../Connect/Get Involved.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Get Involved</a>
+                        <a href="../Connect/Contact Us.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Contact Us</a>
+                        <a href="../Connect/CSR Partnerships.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">CSR Partnerships</a>
+                        <a href="../Connect/Volunteer.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Volunteer</a>
+                        <a href="../Connect/Gallery.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Gallery</a>
+                        <a href="../Connect/FAQ.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">FAQ</a>
+                    </div>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex justify-center gap-4 pt-3 pb-2">
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-linkedin-in text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-youtube text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enhanced Hero Section -->
+    <section class="relative py-20 lg:py-40 overflow-hidden min-h-[60vh] lg:min-h-[90vh] flex items-center" style="background: #0B2A4A;">
+        <!-- Background image -->
+        <div class="absolute inset-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070" class="bg-img w-full h-full object-cover opacity-10" alt="Vision Mission Background"/>
+        </div>
+
+        <!-- Gradient overlay -->
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, #0B2A4A 0%, rgba(11,42,74,0.88) 60%, #1B4A7A 100%);"></div>
+
+        <!-- Floating orbs -->
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+
+        <!-- Subtle grid pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-6 relative z-10 text-center w-full">
+            <!-- Badge -->
+            <div class="fade-1 inline-flex items-center gap-2 py-2 px-5 rounded-full mb-8"
+                 style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(12px);">
+                <span class="relative flex h-2 w-2">
+                    <span class="ping-ring absolute inline-flex h-full w-full rounded-full bg-[#FF6B35] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#FF6B35]"></span>
+                </span>
+                <span class="text-white text-xs font-bold uppercase tracking-[0.3em]">About Our Purpose</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="fade-2 text-5xl md:text-7xl font-black text-white mb-2 leading-tight">
+                VISION &amp;
+            </h1>
+            <h1 class="fade-3 text-5xl md:text-7xl font-black leading-tight mb-6">
+                <span class="underline-reveal inline-block shimmer-text">MISSION</span>
+            </h1>
+
+            <!-- Decorative divider -->
+            <div class="fade-3 flex items-center justify-center gap-4 mb-6">
+                <div style="height:1px; width:80px; background: linear-gradient(90deg, transparent, rgba(255,107,53,0.5));"></div>
+                <span class="text-[#FF6B35] text-lg">✦</span>
+                <div style="height:1px; width:80px; background: linear-gradient(90deg, rgba(255,107,53,0.5), transparent);"></div>
+            </div>
+
+            <!-- Subtitle -->
+            <p class="fade-4 text-gray-300 max-w-2xl mx-auto font-medium text-lg mb-10" style="line-height:1.8;">
+                The guiding principles that drive our commitment to rural Maharashtra since 2010.
+            </p>
+
+            <!-- Stats -->
+            <div class="fade-5 flex items-center justify-center gap-8 flex-wrap">
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A]">15+</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-white/40">Years of Service</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A]">500+</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-white/40">Villages Reached</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A]">1M+</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-white/40">Lives Impacted</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 fade-5">
+            <span class="text-white/30 text-xs font-bold uppercase tracking-[0.25em]">Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+
+        <!-- Bottom fade -->
+        <div class="absolute bottom-0 left-0 right-0 h-24" style="background: linear-gradient(to bottom, transparent, #0B2A4A);"></div>
+    </section>
+
+    <!-- ================= MAIN CONTENT SECTION (Enhanced) ================= -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#FF6B35]/5 to-transparent rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-gradient-to-tl from-[#0B2A4A]/5 to-transparent rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Vision Card -->
+                <div class="bg-white rounded-3xl shadow-2xl p-10 relative overflow-hidden card-hover border border-gray-100 group">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-eye text-9xl text-[#0B2A4A]"></i>
+                    </div>
+                    <div class="absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-full blur-3xl"></div>
+                    
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#0B2A4A] to-[#1B4A7A] rounded-2xl flex items-center justify-center mb-8 shadow-xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb text-white text-3xl"></i>
+                    </div>
+                    
+                    <h2 class="text-4xl font-extrabold text-[#0B2A4A] mb-6 relative">
+                        Our Vision
+                        <span class="absolute bottom-0 left-0 w-20 h-1 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full"></span>
+                    </h2>
+                    
+                    <p class="text-xl text-gray-700 leading-relaxed font-medium border-l-4 border-[#FF6B35] pl-6 mb-6">
+                        To create a self-reliant and empowered rural India where every individual has access to quality
+                        education, equal social standing, and sustainable livelihood opportunities.
+                    </p>
+                    
+                    <p class="text-gray-600 leading-relaxed">
+                        We envision a future where the gap between urban and rural Maharashtra is bridged through
+                        technology, compassion for all living beings, and the strength of community-led growth.
+                    </p>
+
+                    <div class="mt-8 flex items-center gap-4 text-sm text-gray-500">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-[#FF6B35]"></i>
+                            <span>Sustainable Development</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-[#FF6B35]"></i>
+                            <span>Community First</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="bg-white rounded-3xl shadow-2xl p-10 relative overflow-hidden card-hover border border-gray-100 group">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-rocket text-9xl text-[#FF6B35]"></i>
+                    </div>
+                    <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-gradient-to-tr from-[#0B2A4A]/10 to-[#1B4A7A]/10 rounded-full blur-3xl"></div>
+                    
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#FF6B35] to-[#FF8C5A] rounded-2xl flex items-center justify-center mb-8 shadow-xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-bullseye text-white text-3xl"></i>
+                    </div>
+                    
+                    <h2 class="text-4xl font-extrabold text-[#0B2A4A] mb-6 relative">
+                        Our Mission
+                        <span class="absolute bottom-0 left-0 w-20 h-1 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full"></span>
+                    </h2>
+                    
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-4 group/item">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
+                                <i class="fas fa-check-circle text-[#FF6B35] text-lg"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">To provide vocational and digital literacy training to youth and women.</span>
+                        </li>
+                        <li class="flex items-start gap-4 group/item">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
+                                <i class="fas fa-check-circle text-[#FF6B35] text-lg"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">To protect and preserve indigenous cattle breeds through Krushnai Goshala.</span>
+                        </li>
+                        <li class="flex items-start gap-4 group/item">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
+                                <i class="fas fa-check-circle text-[#FF6B35] text-lg"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">To conduct healthcare camps and sanitation awareness in underserved villages.</span>
+                        </li>
+                        <li class="flex items-start gap-4 group/item">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
+                                <i class="fas fa-check-circle text-[#FF6B35] text-lg"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">To empower farmers with modern sustainable agricultural techniques.</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-8 bg-gradient-to-r from-[#FF6B35]/5 to-[#FF8C5A]/5 p-4 rounded-xl">
+                        <p class="text-sm text-gray-600 italic">"Empowering communities through sustainable action and unwavering commitment."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Philosophy Section -->
+            <div class="mt-24 text-center">
+                <span class="inline-block px-4 py-1.5 bg-gradient-to-r from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-full text-[#FF6B35] font-semibold text-sm tracking-wider uppercase mb-4">Our Core Values</span>
+                <h3 class="text-4xl font-black text-[#0B2A4A] mb-12">The Philosophy We Live By</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-8 bg-white rounded-2xl shadow-xl border border-gray-100 card-hover group">
+                        <div class="w-20 h-20 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                            <span class="text-[#FF6B35] font-black text-3xl">I</span>
+                        </div>
+                        <h4 class="font-black text-2xl mb-3 text-[#0B2A4A]">INTEGRITY</h4>
+                        <p class="text-gray-600">Complete transparency in every donation and project we undertake.</p>
+                        <div class="mt-4 w-12 h-1 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full mx-auto"></div>
+                    </div>
+                    
+                    <div class="p-8 bg-white rounded-2xl shadow-xl border border-gray-100 card-hover group">
+                        <div class="w-20 h-20 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                            <span class="text-[#FF6B35] font-black text-3xl">E</span>
+                        </div>
+                        <h4 class="font-black text-2xl mb-3 text-[#0B2A4A]">EMPATHY</h4>
+                        <p class="text-gray-600">Fostering kindness towards both human beings and animals.</p>
+                        <div class="mt-4 w-12 h-1 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full mx-auto"></div>
+                    </div>
+                    
+                    <div class="p-8 bg-white rounded-2xl shadow-xl border border-gray-100 card-hover group">
+                        <div class="w-20 h-20 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                            <span class="text-[#FF6B35] font-black text-3xl">A</span>
+                        </div>
+                        <h4 class="font-black text-2xl mb-3 text-[#0B2A4A]">ACTION</h4>
+                        <p class="text-gray-600">Beyond planning, we believe in ground-level execution and results.</p>
+                        <div class="mt-4 w-12 h-1 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ENHANCED CTA SECTION ================= -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0B2A4A] to-[#1B4A7A]"></div>
+        <div class="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#FF6B35]/20 to-transparent rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-gradient-to-tl from-[#FF8C5A]/20 to-transparent rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6 uppercase tracking-tight">Want to help us achieve this mission?</h2>
+            <p class="text-white/80 text-lg max-w-2xl mx-auto mb-10">Your support can transform lives and create lasting change in rural communities.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="/connect/volunteer.html"
+                    class="group bg-white text-[#0B2A4A] px-8 py-4 font-bold rounded-full hover:bg-gray-100 transition-all shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 inline-flex items-center gap-2">
+                    <i class="fas fa-hands-helping text-[#FF6B35] group-hover:scale-110 transition-transform"></i>
+                    Join Us
+                </a>
+                <a href="/donate.html"
+                    class="group bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] text-white px-8 py-4 font-bold rounded-full hover:shadow-2xl transition-all transform hover:-translate-y-1 inline-flex items-center gap-2 shadow-xl">
+                    <i class="fas fa-heart text-white group-hover:scale-110 transition-transform"></i>
+                    Support Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODERN FOOTER WITH DARK BLUE ================= -->
+    <footer class="bg-[#0a1f3b] text-gray-300 py-20">
+        <div class="max-w-7xl mx-auto px-6 col-span-2 lg:col-span-1">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                      <div class="w-20 h-20 dark-blue-gradient rounded-full flex items-center justify-center p-2 shadow-md">
+    <img src="../image/naglogo.png" alt="Nagveli Sanstha Logo" class="w-full h-full rounded-full object-contain">
+</div>
+                        <div>
+                            <h3 class="text-white font-bold">Nagveli Sanstha</h3>
+                            <p class="text-xs text-gray-400">नागवेली शिक्षण व बहुदेशीय संस्था जामोद</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">Nagveli Shikshan Va Bahuuddeshiya Sanstha, Empowering rural
+                        Maharashtra through education, women empowerment, and social welfare.</p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-[#1e3a6b] rounded-full flex items-center justify-center transition"
+                            style="--hover-bg:#ea580c" onmouseover="this.style.backgroundColor='#ea580c'"
+                            onmouseout="this.style.backgroundColor='#1e3a6b'"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-[#1e3a6b] rounded-full flex items-center justify-center transition"
+                            onmouseover="this.style.backgroundColor='#ea580c'"
+                            onmouseout="this.style.backgroundColor='#1e3a6b'"><i class="fab fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-[#1e3a6b] rounded-full flex items-center justify-center transition"
+                            onmouseover="this.style.backgroundColor='#ea580c'"
+                            onmouseout="this.style.backgroundColor='#1e3a6b'"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-[#1e3a6b] rounded-full flex items-center justify-center transition"
+                            onmouseover="this.style.backgroundColor='#ea580c'"
+                            onmouseout="this.style.backgroundColor='#1e3a6b'"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="../index.html" class="transition" onmouseover="this.style.color='#ea580c'"
+                                onmouseout="this.style.color=''">Home</a></li>
+                        <li><a href="./about-us/vision-mission.html" class="transition"
+                                onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color=''">About Us</a>
+                        </li>
+                       
+                        <li><a href="../Connect/CSR Partnerships.html" class="transition"
+                                onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color=''">CSR
+                                Partnerships</a></li>
+                        <li><a href="../Connect/Volunteer.html" class="transition"
+                                onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color=''">Volunteer</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-6">Connect</h3>
+                    <ul class="space-y-3">
+                        
+                        <li><a href="../Connect/Contact Us.html" class="transition"
+                                onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color=''">Contact Our
+                                Team</a></li>
+                        <li><a href="../Connect/Gallery.html" class="transition" onmouseover="this.style.color='#ea580c'"
+                                onmouseout="this.style.color=''">Gallery</a></li>
+                        <li><a href="../Connect/FAQ.html" class="transition" onmouseover="this.style.color='#ea580c'"
+                                onmouseout="this.style.color=''">Donation FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4">
+                            <i class="fas fa-map-marker-alt mt-1" style="color:#ea580c"></i>
+                            <span class="text-sm">Head Office: Nagveli Pratisthan Jamod, Ta, Jalgaon, Dist. Buldhana,
+                                443402</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-phone" style="color:#ea580c"></i>
+                            <span>+91 9860562929, +91 9011919575, +91 8600066884</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-envelope" style="color:#ea580c"></i>
+                            <span>sachin261191@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Certificates -->
+            <div class="mt-12 pt-12 border-t border-[#1e3a6b]">
+                <h4 class="text-center text-white font-semibold mb-6">Trust Certificates</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+                    <a href="../about-us/Downloads/80G Certificate.html"
+                        class="text-center p-4 bg-[#1e3a6b] rounded-xl transition"
+                        onmouseover="this.style.backgroundColor='#ea580c';this.style.color='#0a1f3b'"
+                        onmouseout="this.style.backgroundColor='#1e3a6b';this.style.color=''">
+                        <div class="text-lg font-bold text-white mb-1">80G</div>
+                        <div class="text-xs text-gray-300">Tax Exemption</div>
+                    </a>
+                    <a href="../about-us/Downloads/12A Certificate.html"
+                        class="text-center p-4 bg-[#1e3a6b] rounded-xl transition"
+                        onmouseover="this.style.backgroundColor='#ea580c';this.style.color='#0a1f3b'"
+                        onmouseout="this.style.backgroundColor='#1e3a6b';this.style.color=''">
+                        <div class="text-lg font-bold text-white mb-1">12A</div>
+                        <div class="text-xs text-gray-300">Registered Trust</div>
+                    </a>
+                    <a href="../about-us/Downloads/CSR-1 Certificate.html"
+                        class="text-center p-4 bg-[#1e3a6b] rounded-xl transition"
+                        onmouseover="this.style.backgroundColor='#ea580c';this.style.color='#0a1f3b'"
+                        onmouseout="this.style.backgroundColor='#1e3a6b';this.style.color=''">
+                        <div class="text-lg font-bold text-white mb-1">CSR-1</div>
+                        <div class="text-xs text-gray-300">CSR Compliance</div>
+                    </a>
+                    <a href="../about-us/Downloads/Audit Report.html"
+                        class="text-center p-4 bg-[#1e3a6b] rounded-xl transition"
+                        onmouseover="this.style.backgroundColor='#ea580c';this.style.color='#0a1f3b'"
+                        onmouseout="this.style.backgroundColor='#1e3a6b';this.style.color=''">
+                        <div class="text-lg font-bold text-white mb-1">FAR</div>
+                        <div class="text-xs text-gray-300">Financial Audit Report</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center text-sm text-gray-400">
+                <p>© 2026Nagveli Sanstha, Jalgaon Jamod. All Rights Reserved. Registered under Bombay Public Trust Act, 1950.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const bar1 = document.getElementById('bar1');
+            const bar2 = document.getElementById('bar2');
+            const bar3 = document.getElementById('bar3');
+            const isOpen = menu.classList.contains('open');
+            
+            menu.classList.toggle('open');
+            
+            if (!isOpen) {
+                bar1.style.transform = 'rotate(45deg) translate(5px, 5px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+            }
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            const isOpen = content.classList.contains('open');
+            const isNested = id === 'downloads-acc';
+
+            if (!isNested) {
+                ['about-acc', 'whatwedo-acc', 'impact-acc', 'connect-acc'].forEach(accId => {
+                    document.getElementById(accId)?.classList.remove('open');
+                    document.getElementById(accId + '-icon')?.classList.remove('open');
+                });
+                document.getElementById('downloads-acc')?.classList.remove('open');
+                document.getElementById('downloads-acc-icon')?.classList.remove('open');
+            } else {
+                document.getElementById('downloads-acc')?.classList.remove('open');
+                document.getElementById('downloads-acc-icon')?.classList.remove('open');
+            }
+
+            if (!isOpen) {
+                content.classList.add('open');
+                if (icon) icon.classList.add('open');
+            }
+        }
+    </script>
+</body>
+
+</html>

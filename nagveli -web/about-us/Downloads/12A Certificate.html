@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12A Certificate | Nagveli Shikshan Va Bahuuddeshiya Sanstha, Jamod</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Mobile menu */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        #mobile-menu.open {
+            max-height: 100vh;
+        }
+
+        .mobile-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-accordion-content.open {
+            max-height: 500px;
+        }
+
+        .mobile-accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-accordion-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .dark-blue-gradient {
+            background: linear-gradient(135deg, #0B2A4A 0%, #1B4A7A 100%);
+        }
+
+        .dark-blue-bg {
+            background: #0B2A4A;
+        }
+
+        .dark-blue-text {
+            color: #0B2A4A;
+        }
+
+        .orange-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);
+        }
+
+        .orange-text {
+            color: #FF6B35;
+        }
+
+        .hover-orange:hover {
+            color: #FF6B35;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(11, 42, 74, 0.4);
+        }
+
+        @keyframes ping-dot {
+            0% { transform: scale(1); opacity: 0.75; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1.0); }
+            to   { transform: scale(1.08); }
+        }
+
+        @keyframes lineReveal {
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
+        }
+
+        @keyframes shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes orb1 {
+            0%, 100% { transform: translate(0,0); }
+            50%      { transform: translate(40px, -30px); }
+        }
+
+        @keyframes orb2 {
+            0%, 100% { transform: translate(0,0); }
+            50%      { transform: translate(-30px, 20px); }
+        }
+
+        .bg-img { animation: slowZoom 18s ease-in-out infinite alternate; }
+        .fade-1 { animation: fadeUp 0.8s 0.1s cubic-bezier(.16,1,.3,1) both; }
+        .fade-2 { animation: fadeUp 0.8s 0.25s cubic-bezier(.16,1,.3,1) both; }
+        .fade-3 { animation: fadeUp 0.8s 0.4s cubic-bezier(.16,1,.3,1) both; }
+        .fade-4 { animation: fadeUp 0.8s 0.55s cubic-bezier(.16,1,.3,1) both; }
+        .fade-5 { animation: fadeUp 0.8s 0.7s cubic-bezier(.16,1,.3,1) both; }
+
+        .underline-reveal::after {
+            content: '';
+            display: block;
+            height: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #FF6B35, #FF8C5A);
+            transform-origin: left;
+            animation: lineReveal 0.7s 1.1s ease forwards;
+            transform: scaleX(0);
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #FF6B35 0%, #FF8C5A 30%, #fff 50%, #FF8C5A 70%, #FF6B35 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .orb-1 {
+            position: absolute; width: 500px; height: 500px; border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255,107,53,0.13) 0%, transparent 70%);
+            top: -120px; left: -120px; filter: blur(60px); pointer-events: none;
+            animation: orb1 14s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            position: absolute; width: 380px; height: 380px; border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255,140,90,0.1) 0%, transparent 70%);
+            bottom: -80px; right: -80px; filter: blur(60px); pointer-events: none;
+            animation: orb2 11s ease-in-out infinite;
+        }
+
+        .stat-divider {
+            width: 1px; height: 44px; background: rgba(255,255,255,0.12);
+        }
+
+        .ping-ring {
+            animation: ping-dot 1.4s ease-out infinite;
+        }
+
+        .certificate-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border-radius: 32px;
+            border: 1px solid rgba(11, 42, 74, 0.08);
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -15px rgba(255, 107, 53, 0.3);
+        }
+
+        .info-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(11, 42, 74, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(11, 42, 74, 0.2);
+            border-color: #FF6B35;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, #FF6B35, #FF8C5A);
+            transition: height 0.3s ease;
+        }
+
+        .info-card:hover::before {
+            height: 100%;
+        }
+
+        .download-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -10px rgba(255, 107, 53, 0.4);
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .download-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <!-- ================= ENHANCED HEADER ================= -->
+    <header class="fixed top-0 w-full z-50 glass-effect">
+        <!-- Top Bar with enhanced gradient -->
+        <div class="hidden lg:block dark-blue-gradient text-white py-2 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cGF0aCBkPSJNMzAgMCw2MCAzMCwzMCA2MCwwIDMwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIi8+PC9zdmc+')] opacity-20"></div>
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center text-sm relative z-10">
+                <div class="flex items-center space-x-6">
+                    <span class="flex items-center">
+                        <i class="fas fa-map-marker-alt mr-2 text-[#FF8C5A]"></i> Jalgaon, India
+                    </span>
+                    <span class="flex items-center">
+                        <i class="far fa-clock mr-2 text-[#FF8C5A]"></i> Mon - Sat : 10.00 AM - 06.00 PM
+                    </span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="tel:+919860562929" class="hover:text-[#FF8C5A] transition flex items-center">
+                        <i class="fas fa-phone-alt mr-2 text-[#FF8C5A]"></i> +91 9860562929, +91 9011919575, +91 8600066884
+                    </a>
+                    <a href="mailto:sachin261191@gmail.com" class="hover:text-[#FF8C5A] transition flex items-center">
+                        <i class="fas fa-envelope mr-2 text-[#FF8C5A]"></i> sachin261191@gmail.com
+                    </a>
+                    <div class="flex items-center space-x-3 border-l border-white/30 pl-4">
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="hover:text-[#FF8C5A] transition transform hover:scale-110"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Header -->
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="/" class="flex items-center gap-3 group no-underline flex-shrink-0">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full blur-md opacity-0 group-hover:opacity-70 transition-opacity"></div>
+                        <img src="../../image/naglogo.png" alt="Nagveli Sanstha Logo"
+                            class="w-16 h-16 rounded-full object-cover shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:scale-110 border-2 border-white relative z-10"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none;"
+                            class="w-16 h-16 dark-blue-gradient rounded-full flex items-center justify-center shadow-xl border-2 border-white relative z-10">
+                            <span class="text-white font-bold text-2xl">N</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-[#0B2A4A] leading-tight">NAGVELI SANSTHA</h1>
+                        <p class="text-xs text-gray-500 tracking-wide flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-[#FF6B35] mr-1.5"></span>Empowering Communities Since 2010</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="../../index.html" class="font-medium text-gray-700 hover:text-[#FF6B35] transition relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FF6B35] transition-all group-hover:w-full"></span>
+                    </a>
+
+                    <!-- About Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            About <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 border border-gray-100">
+                            <a href="../../about-us/vision-mission.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Vision & Mission</a>
+                            <a href="../../about-us/our-values.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Our Values</a>
+                            <a href="../../about-us/approach.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Our Approach</a>
+                            <a href="../../about-us/leadership.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Leadership</a>
+                            
+                            <div class="relative group/sub">
+                                <button class="w-full flex items-center justify-between px-4 py-2 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">
+                                    Downloads <i class="fas fa-chevron-right text-xs"></i>
+                                </button>
+                                <div class="absolute left-full top-0 ml-2 w-64 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible p-2 border border-gray-100">
+                                    <a href="../../about-us/Downloads/Registration Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Registration Certificate</a>
+                                    <a href="../../about-us/Downloads/12A Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">12A Certificate</a>
+                                    <a href="../../about-us/Downloads/80G Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">80G Certificate</a>
+                                    <a href="../../about-us/Downloads/CSR-1 Certificate.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">CSR-1 Certificate</a>
+                                    <a href="../../about-us/Downloads/Audit Report.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Audit Report</a>
+                                    <a href="../../about-us/Downloads/MOA.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">MOA</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What We Do Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            What We Do <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-[500px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-4 border border-gray-100">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="../../What We Do/Women Empowerment.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Women Empowerment</a>
+                                <a href="../../What We Do/Computer Literacy.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Computer Literacy</a>
+                                <a href="../../What We Do/Vocational Training.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Vocational Training</a>
+                                <a href="../../What We Do/Medical Camps.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Medical Camps</a>
+                                <a href="../../What We Do/Farmers Awareness.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Farmers Awareness</a>
+                                <a href="../../What We Do/Legal Awareness.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Legal Awareness</a>
+                                <a href="../../What We Do/Sanitation & Water.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Sanitation & Water</a>
+                                <a href="../../What We Do/Self-Reliance.html" class="p-3 rounded-xl hover:bg-[#0B2A4A] text-gray-700 hover:text-white transition">Self-Reliance Training</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            Impact <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 border border-gray-100">
+                            <a href="../../Impact/Our Projects.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Our Projects</a>
+                            <a href="../../Impact/Success Story.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Success Story</a>
+                        </div>
+                    </div>
+
+                    <!-- Connect Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 font-medium text-gray-700 hover:text-[#FF6B35] transition">
+                            Connect <i class="fas fa-chevron-down text-xs group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 border border-gray-100">
+                            <a href="../../Connect/Get Involved.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Get Involved</a>
+                            <a href="../../Connect/Contact Us.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Contact Us</a>
+                            <a href="../../Connect/CSR Partnerships.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">CSR Partnerships</a>
+                            <a href="../../Connect/Volunteer.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Volunteer</a>
+                            <a href="../../Connect/Gallery.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">Gallery</a>
+                            <a href="../../Connect/FAQ.html" class="block px-4 py-2 rounded-xl hover:bg-[#0B2A4A] hover:text-white transition">FAQ</a>
+                        </div>
+                    </div>
+
+                    <a href="../../donate.html"
+                        class="group relative inline-flex items-center text-white justify-center px-6 py-3 font-bold bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] border-2 border-none rounded-full overflow-hidden transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl">
+                        <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
+                        <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+                        <span class="relative z-10 flex items-center gap-2 text-sm uppercase tracking-wider">
+                            <i class="fa fa-heart text-white animate-pulse"></i>
+                            Donate Now
+                        </span>
+                    </a>
+                </nav>
+
+                <!-- Mobile: Donate + Hamburger -->
+                <div class="flex lg:hidden items-center gap-3">
+                    <a href="../../donate.html"
+                        class="inline-flex items-center text-white px-4 py-2 font-bold bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] rounded-full text-xs uppercase tracking-tighter shadow-md">
+                        <i class="fa fa-heart mr-1 animate-pulse"></i> Donate
+                    </a>
+                    <button onclick="toggleMobileMenu()"
+                        class="w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-xl bg-[#0B2A4A] focus:outline-none hover:bg-[#1B4A7A] transition">
+                        <span id="bar1" class="w-5 h-0.5 bg-white transition-all duration-300"></span>
+                        <span id="bar2" class="w-5 h-0.5 bg-white transition-all duration-300"></span>
+                        <span id="bar3" class="w-5 h-0.5 bg-white transition-all duration-300"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="lg:hidden bg-white border-t border-gray-100 shadow-xl">
+            <div class="px-4 py-4 space-y-1">
+                <div class="bg-gradient-to-r from-[#0B2A4A] to-[#1B4A7A] rounded-xl px-4 py-3 mb-4 flex flex-col gap-1 text-xs text-white/90">
+                    <span><i class="fas fa-phone-alt mr-2 text-[#FF8C5A]"></i>+91 9860562929</span>
+                    <span><i class="fas fa-envelope mr-2 text-[#FF8C5A]"></i>sachin261191@gmail.com</span>
+                </div>
+
+                <a href="../../index.html" class="block px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">Home</a>
+
+                <!-- About Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('about-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        About <i id="about-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="about-acc" class="mobile-accordion-content pl-4">
+                        <a href="../../about-us/vision-mission.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Vision & Mission</a>
+                        <a href="../../about-us/our-values.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Our Values</a>
+                        <a href="../../about-us/approach.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Our Approach</a>
+                        <a href="../../about-us/leadership.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Leadership</a>
+                        <div>
+                            <button onclick="toggleAccordion('downloads-acc')" class="w-full flex items-center justify-between px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">
+                                Downloads <i id="downloads-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                            </button>
+                            <div id="downloads-acc" class="mobile-accordion-content pl-4">
+                                <a href="../../about-us/Downloads/Registration Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">Registration Certificate</a>
+                                <a href="../../about-us/Downloads/12A Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">12A Certificate</a>
+                                <a href="../../about-us/Downloads/80G Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">80G Certificate</a>
+                                <a href="../../about-us/Downloads/CSR-1 Certificate.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">CSR-1 Certificate</a>
+                                <a href="../../about-us/Downloads/Audit Report.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">Audit Report</a>
+                                <a href="../../about-us/Downloads/MOA.html" class="block px-4 py-2 rounded-xl text-sm text-gray-500 hover:bg-[#0B2A4A] hover:text-white transition">MOA</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What We Do Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('whatwedo-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        What We Do <i id="whatwedo-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="whatwedo-acc" class="mobile-accordion-content pl-4">
+                        <div class="grid grid-cols-2 gap-1 py-1">
+                            <a href="../../What We Do/Women Empowerment.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Women Empowerment</a>
+                            <a href="../../What We Do/Computer Literacy.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Computer Literacy</a>
+                            <a href="../../What We Do/Vocational Training.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Vocational Training</a>
+                            <a href="../../What We Do/Medical Camps.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Medical Camps</a>
+                            <a href="../../What We Do/Farmers Awareness.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Farmers Awareness</a>
+                            <a href="../../What We Do/Legal Awareness.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Legal Awareness</a>
+                            <a href="../../What We Do/Sanitation & Water.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Sanitation & Water</a>
+                            <a href="../../What We Do/Self-Reliance.html" class="px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Self-Reliance</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impact Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('impact-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        Impact <i id="impact-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="impact-acc" class="mobile-accordion-content pl-4">
+                        <a href="../../Impact/Our Projects.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Our Projects</a>
+                        <a href="../../Impact/Success Story.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Success Story</a>
+                    </div>
+                </div>
+
+                <!-- Connect Accordion -->
+                <div>
+                    <button onclick="toggleAccordion('connect-acc')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-gray-800 hover:bg-[#0B2A4A] hover:text-white transition">
+                        Connect <i id="connect-acc-icon" class="fas fa-chevron-down text-xs mobile-accordion-icon"></i>
+                    </button>
+                    <div id="connect-acc" class="mobile-accordion-content pl-4">
+                        <a href="../../Connect/Get Involved.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Get Involved</a>
+                        <a href="../../Connect/Contact Us.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Contact Us</a>
+                        <a href="../../Connect/CSR Partnerships.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">CSR Partnerships</a>
+                        <a href="../../Connect/Volunteer.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Volunteer</a>
+                        <a href="../../Connect/Gallery.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">Gallery</a>
+                        <a href="../../Connect/FAQ.html" class="block px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-[#0B2A4A] hover:text-white transition">FAQ</a>
+                    </div>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex justify-center gap-4 pt-3 pb-2">
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-linkedin-in text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-[#1B4A7A] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition transform hover:scale-110"><i class="fab fa-youtube text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= ENHANCED HERO SECTION ================= -->
+    <section class="relative pt-40 pb-20 overflow-hidden" style="background: linear-gradient(135deg, #0B2A4A 0%, #1B4A7A 100%);">
+        <!-- Floating orbs -->
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+
+        <!-- Subtle grid pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+            <div class="fade-1 inline-block py-1 px-4 rounded-full mb-6" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(12px);">
+                <span class="text-white text-xs font-bold tracking-widest uppercase">Legal Documents</span>
+            </div>
+            
+            <h2 class="fade-2 text-4xl md:text-5xl font-black text-white mb-4">12A Registration Certificate</h2>
+            <div class="fade-3 w-24 h-1 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A] mx-auto mb-6 rounded-full"></div>
+            <p class="fade-4 text-white/80 max-w-2xl mx-auto">Official Income Tax registration under section 12A of the Income Tax Act, 1961</p>
+        </div>
+
+        <!-- Bottom fade -->
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#0B2A4A] to-transparent"></div>
+    </section>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#FF6B35]/5 to-transparent rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-gradient-to-tl from-[#0B2A4A]/5 to-transparent rounded-full blur-3xl"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <!-- Certificate Viewer -->
+            <div class="certificate-card p-12 mb-12 text-center">
+                <div class="w-24 h-24 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-file-pdf text-5xl text-[#FF6B35]"></i>
+                </div>
+                
+                <h3 class="text-2xl font-bold text-[#0B2A4A] mb-2">Income Tax Registration Certificate (12A)</h3>
+                <div class="inline-block px-4 py-1 bg-green-100 text-green-600 rounded-full text-sm font-semibold mb-3">
+                    <i class="fas fa-check-circle mr-1"></i> Active & Verified
+                </div>
+                <p class="text-gray-500 mb-2">Serial No: <span class="font-mono font-bold text-[#0B2A4A]">12A/NSBJS/2026-01</span></p>
+                
+                <div class="flex justify-center gap-4 mb-8">
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-600">Issued: 2026</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-600">Valid: Lifetime</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-600">Authority: Income Tax Dept.</span>
+                </div>
+
+                <a href="#" class="download-btn inline-flex items-center gap-3 bg-gradient-to-r from-[#0B2A4A] to-[#1B4A7A] text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transition-all shadow-lg group">
+                    <i class="fas fa-download group-hover:scale-110 transition-transform"></i>
+                    Download Official PDF
+                    <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm">→</span>
+                </a>
+
+                <p class="text-xs text-gray-400 mt-4">PDF Size: 245 KB | Format: Official Gazette</p>
+            </div>
+
+            <!-- Info Cards Grid -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Document Details -->
+                <div class="info-card bg-white p-8 rounded-3xl shadow-lg relative group">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[#0B2A4A]/10 to-[#1B4A7A]/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-info-circle text-2xl text-[#0B2A4A]"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-[#0B2A4A]">Document Details</h4>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center border-b border-gray-100 pb-3">
+                            <span class="text-gray-500">Status:</span>
+                            <span class="font-bold flex items-center gap-1 text-green-600">
+                                <i class="fas fa-circle text-[8px]"></i> Active
+                            </span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-100 pb-3">
+                            <span class="text-gray-500">Registration Type:</span>
+                            <span class="font-bold text-[#0B2A4A]">Section 12A</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-100 pb-3">
+                            <span class="text-gray-500">Authority:</span>
+                            <span class="font-bold text-[#0B2A4A]">Commissioner of Income Tax</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span class="text-gray-500">Date of Registration:</span>
+                            <span class="font-bold text-[#0B2A4A]">01 April 2018</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-6 p-4 bg-gradient-to-r from-[#FF6B35]/5 to-[#FF8C5A]/5 rounded-xl">
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-shield-alt text-[#FF6B35]"></i>
+                            <span class="text-gray-600">Verified by Income Tax Department</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why it matters -->
+                <div class="info-card bg-white p-8 rounded-3xl shadow-lg relative group">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[#FF6B35]/10 to-[#FF8C5A]/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-2xl text-[#FF6B35]"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-[#0B2A4A]">Why it matters</h4>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        The 12A registration is a one-time exemption granted by the Income Tax Department to NGOs. It
+                        exempts the Sanstha's income from being taxed, ensuring that 100% of your contributions go
+                        directly toward rural development and social welfare.
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-check text-xs text-green-600"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">Tax exemption on surplus income</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-check text-xs text-green-600"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">Eligibility for government grants</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-check text-xs text-green-600"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">Enhanced donor confidence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="mt-12 text-center">
+                <p class="text-sm text-gray-500">
+                    <i class="fas fa-lock text-[#FF6B35] mr-1"></i>
+                    This document is digitally verified. For verification, please contact the Income Tax Department.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= ENHANCED FOOTER ================= -->
+    <footer class="bg-[#0B2A4A] text-gray-300 py-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-r from-[#1B4A7A] to-[#0B2A4A] rounded-full flex items-center justify-center p-2 shadow-xl">
+                            <img src="../../image/naglogo.png" alt="Nagveli Sanstha Logo" class="w-full h-full rounded-full object-contain">
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold text-lg">Nagveli Sanstha</h3>
+                            <p class="text-xs text-gray-400">नागवेली शिक्षण व बहुदेशीय संस्था जामोद</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6 text-gray-400">Nagveli Shikshan Va Bahuuddeshiya Sanstha, Empowering rural Maharashtra through education, women empowerment, and social welfare.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-[#1B4A7A] rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-[#1B4A7A] rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-[#1B4A7A] rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 bg-[#1B4A7A] rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-110"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg relative inline-block">
+                        Quick Links
+                        <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A]"></span>
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><a href="../../index.html" class="text-gray-400 hover:text-[#FF8C5A] transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Home</a></li>
+                        <li><a href="../../about-us/vision-mission.html" class="text-gray-400 hover:text-[#FF8C5A] transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>About Us</a></li>
+                        <li><a href="../../Connect/CSR Partnerships.html" class="text-gray-400 hover:text-[#FF8C5A] transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>CSR Partnerships</a></li>
+                        <li><a href="../../Connect/Volunteer.html" class="text-gray-400 hover:text-[#FF8C5A] transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Volunteer</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg relative inline-block">
+                        Connect
+                        <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A]"></span>
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><a href="../../Connect/Contact Us.html" class="text-gray-400 hover:text-[#FF8C5A] transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Contact Our Team</a></li>
+                        <li><a href="../../Connect/Gallery.html" class="text-gray-400 hover:text-[#FF8C5A] transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Gallery</a></li>
+                        <li><a href="../../Connect/FAQ.html" class="text-gray-400 hover:text-[#FF8C5A] transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Donation FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg relative inline-block">
+                        Contact Info
+                        <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-[#FF6B35] to-[#FF8C5A]"></span>
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4">
+                            <i class="fas fa-map-marker-alt mt-1 text-[#FF8C5A]"></i>
+                            <span class="text-sm text-gray-400">Head Office: Nagveli Pratisthan Jamod, Ta, Jalgaon, Dist. Buldhana, 443402</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-phone text-[#FF8C5A]"></i>
+                            <span class="text-gray-400">+91 9860562929, +91 9011919575, +91 8600066884</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-envelope text-[#FF8C5A]"></i>
+                            <span class="text-gray-400">sachin261191@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Certificates -->
+            <div class="mt-12 pt-12 border-t border-[#1B4A7A]">
+                <h4 class="text-center text-white font-semibold mb-8 text-lg">Trust Certificates</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+                    <a href="../../about-us/Downloads/80G Certificate.html" class="text-center p-5 bg-[#1B4A7A] rounded-xl hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-105 group">
+                        <div class="text-lg font-bold text-white mb-1">80G</div>
+                        <div class="text-xs text-gray-300 group-hover:text-white">Tax Exemption</div>
+                    </a>
+                    <a href="../../about-us/Downloads/12A Certificate.html" class="text-center p-5 bg-[#1B4A7A] rounded-xl hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-105 group">
+                        <div class="text-lg font-bold text-white mb-1">12A</div>
+                        <div class="text-xs text-gray-300 group-hover:text-white">Registered Trust</div>
+                    </a>
+                    <a href="../../about-us/Downloads/CSR-1 Certificate.html" class="text-center p-5 bg-[#1B4A7A] rounded-xl hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-105 group">
+                        <div class="text-lg font-bold text-white mb-1">CSR-1</div>
+                        <div class="text-xs text-gray-300 group-hover:text-white">CSR Compliance</div>
+                    </a>
+                    <a href="../../about-us/Downloads/Audit Report.html" class="text-center p-5 bg-[#1B4A7A] rounded-xl hover:bg-gradient-to-r hover:from-[#FF6B35] hover:to-[#FF8C5A] transition-all transform hover:scale-105 group">
+                        <div class="text-lg font-bold text-white mb-1">FAR</div>
+                        <div class="text-xs text-gray-300 group-hover:text-white">Financial Audit Report</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center text-sm text-gray-400">
+                <p>© 2026 Nagveli Sanstha, Jalgaon Jamod. All Rights Reserved. Registered under Bombay Public Trust Act, 1950.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const bar1 = document.getElementById('bar1');
+            const bar2 = document.getElementById('bar2');
+            const bar3 = document.getElementById('bar3');
+            const isOpen = menu.classList.contains('open');
+            
+            menu.classList.toggle('open');
+            
+            if (!isOpen) {
+                bar1.style.transform = 'rotate(45deg) translate(5px, 5px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+            }
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            const isOpen = content.classList.contains('open');
+            const isNested = id === 'downloads-acc';
+
+            if (!isNested) {
+                ['about-acc', 'whatwedo-acc', 'impact-acc', 'connect-acc'].forEach(accId => {
+                    document.getElementById(accId)?.classList.remove('open');
+                    document.getElementById(accId + '-icon')?.classList.remove('open');
+                });
+                document.getElementById('downloads-acc')?.classList.remove('open');
+                document.getElementById('downloads-acc-icon')?.classList.remove('open');
+            } else {
+                document.getElementById('downloads-acc')?.classList.remove('open');
+                document.getElementById('downloads-acc-icon')?.classList.remove('open');
+            }
+
+            if (!isOpen) {
+                content.classList.add('open');
+                if (icon) icon.classList.add('open');
+            }
+        }
+    </script>
+</body>
+
+</html>
